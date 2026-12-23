@@ -6,29 +6,29 @@
   <title>2027 Personal Life OS — Executive Command Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg-canvas: #0B0F19;
-      --bg-card: #131B2E;
-      --bg-card-hover: #18223A;
-      --bg-elevated: #0F1626;
-      --border: #1F2937;
-      --border-light: #2D3B52;
-      --text-primary: #F8FAFC;
-      --text-muted: #94A3B8;
-      --text-dim: #64748B;
-      --emerald: #10B981;
-      --emerald-soft: rgba(16, 185, 129, 0.14);
-      --cyan: #06B6D4;
-      --cyan-soft: rgba(6, 182, 212, 0.14);
-      --amber: #F59E0B;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --violet: #8B5CF6;
-      --violet-soft: rgba(139, 92, 246, 0.14);
-      --rose: #F43F5E;
-      --rose-soft: rgba(244, 63, 94, 0.14);
+      --bg-canvas: #3B0A40;
+      --bg-card: rgba(255,255,255,0.12);
+      --bg-card-hover: rgba(255,255,255,0.22);
+      --bg-elevated: rgba(52,0,56,0.28);
+      --border: rgba(255,255,255,0.18);
+      --border-light: rgba(255,255,255,0.38);
+      --text-primary: #FFFFFF;
+      --text-muted: #F8D8F1;
+      --text-dim: #E9BCE1;
+      --emerald: #8FF0E4;
+      --emerald-soft: rgba(143,240,228,0.20);
+      --cyan: #CFC9FF;
+      --cyan-soft: rgba(207,201,255,0.22);
+      --amber: #FFD98F;
+      --amber-soft: rgba(255,217,143,0.18);
+      --violet: #F3B6FF;
+      --violet-soft: rgba(243,182,255,0.22);
+      --rose: #FFB0C4;
+      --rose-soft: rgba(255,110,150,0.24);
       --radius: 12px;
       --sidebar-w: 248px;
       --sidebar-collapsed: 72px;
@@ -42,7 +42,7 @@
       height: 100%;
       background: var(--bg-canvas);
       color: var(--text-primary);
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Nunito', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       font-size: 14px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
@@ -604,15 +604,15 @@
       width: 13px;
       height: 13px;
       border-radius: 3px;
-      background: #162036;
+      background: rgba(255,255,255,.13);
       cursor: pointer;
       transition: transform 0.1s ease;
     }
     .hm-cell:hover { transform: scale(1.25); outline: 1px solid var(--text-primary); }
-    .hm-l1 { background: #133A3A; }
-    .hm-l2 { background: #0E6251; }
-    .hm-l3 { background: #10B981; }
-    .hm-l4 { background: #34D399; }
+    .hm-l1 { background: #B774C9; }
+    .hm-l2 { background: #C9A6EA; }
+    .hm-l3 { background: #A9D6EE; }
+    .hm-l4 { background: #8FF0E4; }
     .hm-cell.selected { outline: 2px solid var(--amber); }
 
     /* Kanban */
@@ -703,7 +703,7 @@
       position: absolute;
       cursor: pointer;
       inset: 0;
-      background: #23304A;
+      background: rgba(52,0,56,.5);
       border-radius: 99px;
       transition: 0.2s;
     }
@@ -824,9 +824,105 @@
       .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
       .toast-stack { bottom: 72px; right: 12px; left: 12px; max-width: none; }
     }
+
+    /* ================= BLOOM THEME ================= */
+    html { background: #3B0A40; color-scheme: dark; }
+    body { background: transparent; }
+    .sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(150deg, #34083C 0%, #6B0E63 45%, #96127C 100%); }
+    .sky i { position: absolute; border-radius: 50%; will-change: transform; }
+    .sky i:nth-child(1) { width: 70vw; height: 70vw; right: -22vw; top: -28vw; background: radial-gradient(circle, rgba(226,40,160,.50), transparent 66%); animation: drift1 26s ease-in-out infinite alternate; }
+    .sky i:nth-child(2) { width: 60vw; height: 60vw; left: -14vw; bottom: -30vw; background: radial-gradient(circle, rgba(122,70,214,.50), transparent 66%); animation: drift2 32s ease-in-out infinite alternate; }
+    .sky i:nth-child(3) { width: 38vw; height: 38vw; left: 42vw; top: 45vh; background: radial-gradient(circle, rgba(255,120,190,.22), transparent 66%); animation: drift1 38s ease-in-out infinite alternate-reverse; }
+    .sky b { position: absolute; bottom: -12px; width: 5px; height: 5px; border-radius: 50%; background: #fff; opacity: 0; animation: mote linear infinite; }
+    @keyframes drift1 { to { transform: translate(-9vw, 9vh) scale(1.12); } }
+    @keyframes drift2 { to { transform: translate(10vw, -10vh) scale(1.15); } }
+    @keyframes mote { 10% { opacity: .5; } 80% { opacity: .25; } 100% { transform: translate(40px, -105vh); opacity: 0; } }
+
+    .sidebar { background: rgba(44, 6, 50, .55); backdrop-filter: blur(18px); }
+    .topbar { background: rgba(70, 10, 70, .62); backdrop-filter: blur(18px); }
+    .mobile-nav { background: rgba(52, 8, 58, .94); }
+    .brand-logo { border-radius: 14px; color: #4A0A48; box-shadow: 0 4px 16px rgba(143,240,228,.35); }
+    .nav-item { border-radius: 99px; }
+    .nav-item.active { background: rgba(255,255,255,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
+    .nav-icon { transition: transform .3s cubic-bezier(.34,1.8,.5,1); }
+    .nav-item:hover .nav-icon, .nav-item.active .nav-icon { transform: scale(1.2) rotate(-6deg); }
+
+    .card, .kpi-card { border-radius: 24px; background: linear-gradient(160deg, rgba(255,255,255,.17), rgba(255,255,255,.07)); border-color: rgba(255,255,255,.24); box-shadow: 0 14px 36px rgba(40,0,44,.24), inset 0 1px 0 rgba(255,255,255,.26); transition: transform .3s ease, box-shadow .3s ease; }
+    .kpi-card:hover { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(40,0,44,.36), inset 0 1px 0 rgba(255,255,255,.35); }
+    .kpi-card::before { height: 90px; width: 90px; left: auto; right: -34px; top: -34px; border-radius: 50%; opacity: .26; filter: blur(12px); }
+    .kpi-label, .kpi-meta { position: relative; }
+    .card-title { font-size: 15px; font-weight: 700; }
+    .section-title { font-size: 27px; font-weight: 800; }
+    .check-item, .affirmation-item, .alert-row, .kanban-card { border-radius: 16px; }
+    .kanban-col { border-radius: 20px; }
+    .kanban-card { transition: transform .25s ease; }
+    .kanban-card:hover { transform: translateY(-3px) rotate(-.4deg); }
+    .btn, .view-switcher, .view-btn, .quick-capture { border-radius: 99px; }
+    .btn:active, .pill:active { transform: scale(.94); }
+    .btn:disabled { opacity: .45; cursor: default; }
+    .btn-primary, .btn-primary:hover { background: linear-gradient(120deg, #FFFFFF, #F6CDFF); border-color: transparent; color: #6B0E63; }
+    .btn-emerald:hover, .btn-cyan:hover { background: #fff; color: #4A0A48; }
+    .btn-emerald, .btn-cyan, .btn-amber { color: #3F0843; }
+    .btn-rose:hover { color: #4A0A2A; }
+    .view-btn.active { background: #fff; color: #7A0F6E; }
+    .input, .select, .textarea { border-radius: 14px; }
+    .input::placeholder, .textarea::placeholder, .quick-capture input::placeholder { color: #DDB0D6; }
+    option { background: #55094F; color: #fff; }
+    :focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
+    .pill.active { background: #fff; border-color: #fff; color: #7A0F6E; }
+    .aff-num { border-radius: 50%; }
+    .alert-rose { color: #FFE1E8; } .alert-amber { color: #FFEBC2; } .alert-emerald { color: #D3FFF8; }
+    .modal-box, .dropdown-menu, .toast { background: linear-gradient(160deg, #7C1672, #560A54); }
+    .modal-box { border-radius: 24px; } .toast { border-radius: 16px; }
+
+    .progress-track { height: 9px; background: rgba(48,0,52,.42); border-color: transparent; }
+    .progress-fill { position: relative; overflow: hidden; }
+    .progress-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent); transform: translateX(-100%); animation: sheen 3.6s ease-in-out infinite; }
+    @keyframes sheen { 60%, 100% { transform: translateX(100%); } }
+
+    .check-box { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; min-width: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,.6); background: rgba(255,255,255,.08); display: inline-grid; place-items: center; transition: background .25s, border-color .25s; }
+    .check-box::after { content: ''; width: 6px; height: 11px; margin-top: -3px; border: solid #5A0A52; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) scale(0); }
+    .check-box:checked { background: var(--emerald); border-color: var(--emerald); box-shadow: 0 0 14px rgba(143,240,228,.6); }
+    .check-box:checked::after { transform: rotate(45deg) scale(1); }
+    .hm-cell { border-radius: 5px; }
+    .status-dot { animation: breathe 2.6s ease-in-out infinite; }
+    @keyframes breathe { 50% { transform: scale(1.35); opacity: .7; } }
+    #yearRingProgress { filter: drop-shadow(0 0 5px rgba(143,240,228,.7)); transition: stroke-dashoffset 1.2s ease; }
+
+    /* staggered entrance, only when a section opens */
+    body.entering .module-panel.active :is(.card, .kpi-card) { animation: rise .6s cubic-bezier(.2,.9,.3,1.15) backwards; }
+    body.entering .module-panel.active :is(.card, .kpi-card):nth-child(2) { animation-delay: .07s; }
+    body.entering .module-panel.active :is(.card, .kpi-card):nth-child(3) { animation-delay: .14s; }
+    body.entering .module-panel.active :is(.card, .kpi-card):nth-child(4) { animation-delay: .21s; }
+    body.entering .module-panel.active .progress-fill { animation: grow .9s .2s cubic-bezier(.2,.8,.2,1) backwards; transform-origin: left; }
+    @keyframes rise { from { opacity: 0; transform: translateY(22px) scale(.97); } }
+    @keyframes grow { from { transform: scaleX(0); } }
+
+    /* visuals */
+    .viz-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .viz { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 14px; border-radius: 20px; background: var(--bg-elevated); border: 1px solid var(--border); }
+    .viz-num { font-size: 30px; font-weight: 800; line-height: 1.1; }
+    .viz-sub { font-size: 12px; color: var(--text-muted); }
+    .glass-btn { background: none; border: 0; padding: 0; cursor: pointer; border-radius: 16px; transition: transform .25s; }
+    .glass-btn:hover { transform: scale(1.05) rotate(-2deg); } .glass-btn:active { transform: scale(.95); }
+    #waterLevel { transition: transform 1s cubic-bezier(.3,1.3,.5,1); }
+    .wave { animation: wave 3.4s linear infinite; } .wave.w2 { animation-duration: 5.2s; animation-direction: reverse; }
+    @keyframes wave { to { transform: translateX(-80px); } }
+    #bloom path { transition: fill .4s, opacity .4s; }
+    #bloom { overflow: visible; } #bloomSpin { transform-origin: 60px 60px; animation: spin 60s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #sleepDial { width: 100%; max-width: 250px; touch-action: none; cursor: grab; display: block; margin: 0 auto; border-radius: 16px; }
+    #sleepDial:active { cursor: grabbing; }
+    .twinkle { animation: twinkle 3s ease-in-out infinite; } .twinkle:nth-child(2n) { animation-delay: 1.2s; }
+    @keyframes twinkle { 50% { opacity: .15; } }
+    .petal { position: fixed; z-index: 130; pointer-events: none; width: 11px; height: 11px; border-radius: 70% 0 70% 0; }
+    @media (max-width: 520px) { .viz-row { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .topbar { position: static; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
+  <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="app-shell">
     <!-- Desktop Sidebar -->
     <aside class="sidebar" id="sidebar">
@@ -925,16 +1021,16 @@
               </div>
               <div class="ring-wrap">
                 <svg class="ring-svg" viewBox="0 0 120 120">
-                  <circle cx="60" cy="60" r="50" fill="none" stroke="#1E293B" stroke-width="10" />
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(52,0,56,.45)" stroke-width="10" />
                   <circle id="yearRingProgress" cx="60" cy="60" r="50" fill="none" stroke="url(#ringGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)" />
                   <defs>
                     <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#10B981" />
-                      <stop offset="100%" stop-color="#06B6D4" />
+                      <stop offset="0%" stop-color="#8FF0E4" />
+                      <stop offset="100%" stop-color="#F3B6FF" />
                     </linearGradient>
                   </defs>
                   <text x="60" y="57" text-anchor="middle" fill="#F8FAFC" font-size="19" font-weight="800" class="tabular" id="yearRingCenter">0%</text>
-                  <text x="60" y="74" text-anchor="middle" fill="#94A3B8" font-size="10" font-weight="600" id="yearRingSub">ELAPSED</text>
+                  <text x="60" y="74" text-anchor="middle" fill="#F8D8F1" font-size="10" font-weight="600" id="yearRingSub">ELAPSED</text>
                 </svg>
                 <div style="flex:1; min-width:130px; display:flex; flex-direction:column; gap:6px;">
                   <div style="font-size:15px; font-weight:700;" id="yearHeadline">Countdown to 2027</div>
@@ -1084,6 +1180,26 @@
               <div class="card-header">
                 <span class="card-title">✅ 6 Core Daily Habits</span>
                 <span class="badge badge-emerald tabular" id="opsCompletionBadge">0 / 6 Complete</span>
+              </div>
+              <div class="viz-row">
+                <div class="viz">
+                  <button type="button" class="glass-btn" id="waterGlassBtn" aria-label="Add 250 ml of water">
+                    <svg width="78" height="104" viewBox="0 0 78 104" aria-hidden="true">
+                      <defs><clipPath id="glassClip"><path d="M6 4 H72 L63 94 Q62 100 56 100 H22 Q16 100 15 94Z"/></clipPath>
+                      <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6F7FF"/><stop offset="1" stop-color="#8E9BFF"/></linearGradient></defs>
+                      <g clip-path="url(#glassClip)"><rect width="78" height="104" fill="rgba(255,255,255,.14)"/>
+                        <g id="waterLevel" style="transform:translateY(96px)">
+                          <path class="wave w2" opacity=".5" fill="#E3D9FF" d="M-80 6 q20 -9 40 0 t40 0 t40 0 t40 0 t40 0 V110 H-80Z"/>
+                          <path class="wave" fill="url(#waterGrad)" d="M0 8 q20 8 40 0 t40 0 t40 0 t40 0 V110 H0Z"/></g></g>
+                      <path d="M6 4 H72 L63 94 Q62 100 56 100 H22 Q16 100 15 94Z" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.5"/>
+                      <path d="M17 16 L22 78" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/>
+                    </svg></button>
+                  <div><div class="viz-num tabular" id="waterNum"></div><div class="viz-sub" id="waterSub"></div></div>
+                </div>
+                <div class="viz">
+                  <svg id="bloom" width="104" height="104" viewBox="0 0 120 120" aria-hidden="true"><g id="bloomSpin"><path d="M60 56 C38 40 42 10 60 6 C78 10 82 40 60 56Z" transform="rotate(0 60 60)"/><path d="M60 56 C38 40 42 10 60 6 C78 10 82 40 60 56Z" transform="rotate(60 60 60)"/><path d="M60 56 C38 40 42 10 60 6 C78 10 82 40 60 56Z" transform="rotate(120 60 60)"/><path d="M60 56 C38 40 42 10 60 6 C78 10 82 40 60 56Z" transform="rotate(180 60 60)"/><path d="M60 56 C38 40 42 10 60 6 C78 10 82 40 60 56Z" transform="rotate(240 60 60)"/><path d="M60 56 C38 40 42 10 60 6 C78 10 82 40 60 56Z" transform="rotate(300 60 60)"/><circle cx="60" cy="60" r="9" fill="#FFE9B8"/></g></svg>
+                  <div><div class="viz-num tabular" id="bloomNum"></div><div class="viz-sub" id="bloomSub"></div></div>
+                </div>
               </div>
               <div id="habitsList" style="display:flex; flex-direction:column; gap:10px;"></div>
             </div>
@@ -1368,6 +1484,18 @@
               <div class="card-header">
                 <span class="card-title">📊 Daily Bio-Metrics Log</span>
                 <span class="badge badge-cyan tabular" id="latestWeightBadge">— kg</span>
+              </div>
+              <div class="viz" style="flex-direction:column; gap:6px;">
+                <svg id="sleepDial" viewBox="0 0 220 126" role="slider" tabindex="0" aria-label="Sleep hours" aria-valuemin="0" aria-valuemax="12">
+                  <defs><linearGradient id="sleepGrad"><stop offset="0" stop-color="#F3B6FF"/><stop offset="1" stop-color="#8FF0E4"/></linearGradient></defs>
+                  <path d="M26 106 A84 84 0 0 1 194 106" fill="none" stroke="rgba(52,0,56,.45)" stroke-width="13" stroke-linecap="round"/>
+                  <path id="sleepArc" d="M26 106 A84 84 0 0 1 194 106" fill="none" stroke="url(#sleepGrad)" stroke-width="13" pathLength="100" stroke-dasharray="100 200" stroke-dashoffset="100"/>
+                  <line x1="42.0" y1="106.0" x2="52.0" y2="106.0" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/><line x1="44.3" y1="88.4" x2="50.1" y2="90.0" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/><line x1="51.1" y1="72.0" x2="56.3" y2="75.0" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/><line x1="61.9" y1="57.9" x2="69.0" y2="65.0" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/><line x1="76.0" y1="47.1" x2="79.0" y2="52.3" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/><line x1="92.4" y1="40.3" x2="94.0" y2="46.1" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/><line x1="110.0" y1="38.0" x2="110.0" y2="48.0" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/><line x1="127.6" y1="40.3" x2="126.0" y2="46.1" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/><line x1="144.0" y1="47.1" x2="141.0" y2="52.3" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/><line x1="158.1" y1="57.9" x2="151.0" y2="65.0" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/><line x1="168.9" y1="72.0" x2="163.7" y2="75.0" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/><line x1="175.7" y1="88.4" x2="169.9" y2="90.0" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/><line x1="178.0" y1="106.0" x2="168.0" y2="106.0" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/><circle class="twinkle" cx="80" cy="68" r="1.6" fill="#fff"/><circle class="twinkle" cx="140" cy="66" r="1.8" fill="#fff"/><circle class="twinkle" cx="110" cy="52" r="1.4" fill="#fff"/><circle class="twinkle" cx="92" cy="56" r="1" fill="#fff"/><circle class="twinkle" cx="128" cy="56" r="1.1" fill="#fff"/>
+                  <text id="sleepText" x="110" y="102" text-anchor="middle" fill="#fff" font-size="32" font-weight="800"></text>
+                  <text x="110" y="120" text-anchor="middle" fill="#F8D8F1" font-size="10.5" font-weight="600">hours of sleep</text>
+                  <g id="sleepKnob"><circle r="13" fill="#fff"/><path d="M3 -7 A7.5 7.5 0 1 0 7 4 A6 6 0 0 1 3 -7Z" fill="#8A1378"/></g>
+                </svg>
+                <div class="viz-sub">Drag the moon to fill in Sleep, then save below</div>
               </div>
               <form id="healthLogForm" class="form-row">
                 <div class="field">
@@ -2125,6 +2253,7 @@
         document.querySelectorAll('.module-panel').forEach(p => p.classList.toggle('active', p.id === 'mod-' + mod));
         document.querySelectorAll('.nav-item, .mobile-tab').forEach(b => b.classList.toggle('active', b.dataset.module === mod));
         renderAll();
+        playEntrance();
       }
 
       document.querySelectorAll('.nav-item, .mobile-tab').forEach(btn => {
@@ -2482,10 +2611,10 @@
               datasets: [{
                 label: '2027 Balance',
                 data: vals,
-                backgroundColor: 'rgba(139, 92, 246, 0.22)',
-                borderColor: '#8B5CF6',
+                backgroundColor: 'rgba(243,182,255,.35)',
+                borderColor: '#F3B6FF',
                 borderWidth: 2,
-                pointBackgroundColor: '#06B6D4',
+                pointBackgroundColor: '#8FF0E4',
                 pointRadius: 3
               }]
             },
@@ -2497,9 +2626,9 @@
                   min: 0,
                   max: 100,
                   ticks: { display: false, stepSize: 25 },
-                  grid: { color: '#1F2937' },
-                  angleLines: { color: '#1F2937' },
-                  pointLabels: { color: '#CBD5E1', font: { size: 11, weight: '600' } }
+                  grid: { color: 'rgba(255,255,255,.22)' },
+                  angleLines: { color: 'rgba(255,255,255,.22)' },
+                  pointLabels: { color: '#FFFFFF', font: { size: 11, weight: '600' } }
                 }
               },
               plugins: { legend: { display: false } }
@@ -2511,13 +2640,13 @@
           canvas.width = canvas.parentElement.clientWidth || 300;
           canvas.height = 200;
           ctx.clearRect(0, 0, canvas.width, canvas.height);
-          ctx.fillStyle = '#94A3B8';
+          ctx.fillStyle = '#F8D8F1';
           ctx.font = '12px Inter, sans-serif';
           labels.forEach((l, i) => {
             ctx.fillText(`${l}: ${vals[i]}/100`, 14, 24 + i * 28);
-            ctx.fillStyle = '#8B5CF6';
+            ctx.fillStyle = '#F3B6FF';
             ctx.fillRect(110, 14 + i * 28, (vals[i] / 100) * 140, 10);
-            ctx.fillStyle = '#94A3B8';
+            ctx.fillStyle = '#F8D8F1';
           });
         }
       }
@@ -2822,6 +2951,7 @@
           renderCommandCentre();
         });
 
+        renderOpsVisuals(dStr);
         renderHeatmap();
         renderJournal();
       }
@@ -3361,17 +3491,17 @@
                 {
                   label: 'Logged Weight (kg)',
                   data: weights,
-                  borderColor: '#06B6D4',
-                  backgroundColor: 'rgba(6, 182, 212, 0.16)',
+                  borderColor: '#8FF0E4',
+                  backgroundColor: 'rgba(143,240,228,.22)',
                   fill: true,
                   tension: 0.3,
                   pointRadius: 4,
-                  pointBackgroundColor: '#06B6D4'
+                  pointBackgroundColor: '#8FF0E4'
                 },
                 {
                   label: '80 kg Target',
                   data: targetLine,
-                  borderColor: '#10B981',
+                  borderColor: '#FFD98F',
                   borderDash: [6, 5],
                   borderWidth: 1.5,
                   pointRadius: 0
@@ -3382,10 +3512,10 @@
               responsive: true,
               maintainAspectRatio: false,
               scales: {
-                x: { grid: { color: '#1F2937' }, ticks: { color: '#94A3B8' } },
-                y: { min: 55, max: 85, grid: { color: '#1F2937' }, ticks: { color: '#94A3B8' } }
+                x: { grid: { color: 'rgba(255,255,255,.22)' }, ticks: { color: '#F8D8F1' } },
+                y: { min: 55, max: 85, grid: { color: 'rgba(255,255,255,.22)' }, ticks: { color: '#F8D8F1' } }
               },
-              plugins: { legend: { labels: { color: '#CBD5E1', boxWidth: 12 } } }
+              plugins: { legend: { labels: { color: '#FFFFFF', boxWidth: 12 } } }
             }
           });
         } else {
@@ -3393,7 +3523,7 @@
           canvas.width = canvas.parentElement.clientWidth || 400;
           canvas.height = 220;
           ctx.clearRect(0, 0, canvas.width, canvas.height);
-          ctx.fillStyle = '#06B6D4';
+          ctx.fillStyle = '#8FF0E4';
           ctx.font = '12px Inter, sans-serif';
           ctx.fillText('Logged Weights: ' + weights.join(' kg → ') + ' kg (Target: 80 kg)', 14, 30);
         }
@@ -3746,6 +3876,91 @@
         }));
       }
 
+      /* ---------------- Bloom visuals ---------------- */
+      const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const PETALS = ['#8FF0E4', '#CFC9FF', '#FFB3DA', '#FFD98F', '#A8D8FF', '#F3B6FF'];
+      function burstPetals(x, y, n) {
+        if (calmMotion.matches) return;
+        for (let i = 0; i < n; i++) {
+          const p = document.createElement('span');
+          p.className = 'petal';
+          p.style.cssText = `left:${x}px;top:${y}px;background:${PETALS[i % 6]}`;
+          document.body.appendChild(p);
+          const a = Math.random() * Math.PI * 2, d = 40 + Math.random() * (n > 20 ? 260 : 60);
+          p.animate([
+            { transform: 'translate(0,0) rotate(0) scale(1)', opacity: 1 },
+            { transform: `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d + 50}px) rotate(${Math.random() * 540}deg) scale(.4)`, opacity: 0 }
+          ], { duration: 800 + Math.random() * 700, easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => p.remove();
+        }
+      }
+      document.addEventListener('change', e => {
+        if (!e.target.matches('.check-box') || !e.target.checked) return;
+        const r = e.target.getBoundingClientRect();
+        burstPetals(r.left + 12, r.top + 12, 9);
+      }, true);
+
+      let bloomSeen = null;
+      function renderOpsVisuals(dStr) {
+        const ml = Number(state.waterLogs[dStr]) || 0;
+        const log = state.habitLogs[dStr] || {};
+        const done = getHabitCountForDate(dStr);
+        document.getElementById('waterLevel').style.transform = `translateY(${96 - Math.min(1, ml / 2000) * 82}px)`;
+        document.getElementById('waterNum').textContent = (ml / 1000).toFixed(2) + ' L';
+        document.getElementById('waterSub').textContent = ml >= 2000 ? 'Goal reached' : 'of 2 L · tap glass for +250 ml';
+        document.getElementById('bloomNum').textContent = done + ' / 6';
+        document.getElementById('bloomSub').textContent = done === 6 ? 'Full bloom' : 'One petal per habit';
+        document.querySelectorAll('#bloom path').forEach((p, i) => {
+          const on = !!log[HABIT_DEFS[i].id];
+          p.setAttribute('fill', on ? PETALS[i] : '#FFFFFF');
+          p.setAttribute('opacity', on ? '1' : '.16');
+        });
+        if (bloomSeen && bloomSeen.d === dStr && bloomSeen.n < 6 && done === 6) burstPetals(innerWidth / 2, innerHeight / 3, 60);
+        bloomSeen = { d: dStr, n: done };
+      }
+      document.getElementById('waterGlassBtn').addEventListener('click', () => document.getElementById('addWater250Btn').click());
+
+      const sleepDial = document.getElementById('sleepDial');
+      const sleepInput = document.getElementById('hlSleep');
+      function drawSleep() {
+        const h = Math.max(0, Math.min(12, Number(sleepInput.value) || 0));
+        const a = Math.PI * (1 - h / 12);
+        const x = 110 + 84 * Math.cos(a), y = 106 - 84 * Math.sin(a);
+        document.getElementById('sleepArc').setAttribute('stroke-dashoffset', 100 - h / 12 * 100);
+        document.getElementById('sleepKnob').setAttribute('transform', `translate(${x} ${y})`);
+        const m = Math.round(h * 60);
+        const label = sleepInput.value === '' ? '–:––' : Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+        document.getElementById('sleepText').textContent = label;
+        sleepDial.setAttribute('aria-valuenow', h);
+        sleepDial.setAttribute('aria-valuetext', sleepInput.value === '' ? 'Not set' : label + ' hours');
+      }
+      function setSleep(h) { sleepInput.value = Math.max(0, Math.min(12, Math.round(h * 2) / 2)); drawSleep(); }
+      function dialPoint(e) {
+        const r = sleepDial.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width * 220 - 110, y = 106 - (e.clientY - r.top) / r.height * 126;
+        setSleep((1 - Math.atan2(Math.max(0, y), x) / Math.PI) * 12);
+      }
+      sleepDial.addEventListener('pointerdown', e => { sleepDial.setPointerCapture(e.pointerId); dialPoint(e); });
+      sleepDial.addEventListener('pointermove', e => { if (sleepDial.hasPointerCapture(e.pointerId)) dialPoint(e); });
+      sleepDial.addEventListener('keydown', e => {
+        const s = { ArrowRight: .5, ArrowUp: .5, ArrowLeft: -.5, ArrowDown: -.5 }[e.key];
+        if (s) { e.preventDefault(); setSleep((Number(sleepInput.value) || 0) + s); }
+      });
+      sleepInput.addEventListener('input', drawSleep);
+      drawSleep();
+
+      let enterTimer;
+      function playEntrance() {
+        document.body.classList.add('entering');
+        clearTimeout(enterTimer);
+        enterTimer = setTimeout(() => document.body.classList.remove('entering'), 1300);
+      }
+      const sky = document.querySelector('.sky');
+      for (let i = 0; i < 14; i++) {
+        const m = document.createElement('b');
+        m.style.cssText = `left:${(i * 37) % 100}%;animation-duration:${16 + (i * 7) % 14}s;animation-delay:-${(i * 5) % 28}s`;
+        sky.appendChild(m);
+      }
+
       /* ---------------- Master Render & Init ---------------- */
       function renderAll() {
         document.getElementById('sidebarDateLabel').textContent = todayISO();
@@ -3765,6 +3980,7 @@
       document.querySelectorAll('.nav-item, .mobile-tab').forEach(b => b.classList.toggle('active', b.dataset.module === state.ui.activeModule));
       document.querySelectorAll('.view-btn').forEach(b => b.classList.toggle('active', b.dataset.timeframe === state.ui.timeframe));
       renderAll();
+      playEntrance();
     })();
   </script>
 </body>
